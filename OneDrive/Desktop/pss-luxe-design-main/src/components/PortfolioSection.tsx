@@ -353,7 +353,7 @@ const PortfolioSection = () => {
                       />
                     )}
                     <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
-                      <span className="font-display text-sm text-gradient-gold sm:text-base drop-shadow-[0_1px_3px_rgb(0_0_0_/_0.85)]">
+                      <span className="font-display text-sm text-gradient-gold sm:text-base drop-shadow-[0_1px_3px_hsl(224_41%_54%_/_0.45)]">
                         {item.title}
                       </span>
                     </div>
@@ -428,7 +428,7 @@ const PortfolioSection = () => {
         href={waHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/30 transition-transform duration-300 hover:scale-105 hover:shadow-xl md:bottom-8 md:right-8"
+        className="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-primary/25 transition-transform duration-300 hover:scale-105 hover:shadow-xl md:bottom-8 md:right-8"
         aria-label="Chat on WhatsApp"
       >
         <svg className="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden>

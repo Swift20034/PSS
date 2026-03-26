@@ -22,7 +22,7 @@ const Footer = () => {
     <footer className="py-10 md:py-12 border-t border-border/30">
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center text-center">
-          <img src={pssLogo} alt="PSS" className="w-16 h-16 rounded-full mb-6" />
+          <img src={pssLogo} alt="PSS" className="mb-6 h-24 w-24 rounded-full md:h-28 md:w-28" />
           <h3 className="font-display text-xl text-gradient-gold mb-2">PSS Makeup Studio</h3>
           <p className="font-sans-serif text-xs tracking-[0.2em] uppercase text-muted-foreground mb-6">
             Salon · KR Puram, Bangalore
@@ -51,7 +51,11 @@ const Footer = () => {
                 key={item}
                 type="button"
                 onClick={() => goToNavLabel(item, { pathname: location.pathname, navigate })}
-                className="font-sans-serif text-xs tracking-[0.15em] uppercase text-muted-foreground transition-colors duration-300 hover:text-primary"
+                className={`font-sans-serif text-xs tracking-[0.15em] uppercase transition-colors duration-300 ${
+                  item === "Academy"
+                    ? "rounded-full border border-primary/45 bg-primary/10 px-4 py-2 text-primary gold-glow"
+                    : "text-muted-foreground hover:text-primary"
+                }`}
               >
                 {item}
               </button>

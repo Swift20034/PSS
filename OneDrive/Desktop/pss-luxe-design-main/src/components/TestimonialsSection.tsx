@@ -1,5 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import { MessageCircleHeart, Star } from "lucide-react";
 import testimonialVideo from "@/assets/testimonials/WhatsApp Video 2026-03-26 at 11.06.19 AM.mp4";
 
 const testimonials = [
@@ -21,7 +22,7 @@ const TestimonialsSection = () => {
 
   return (
     <section id="testimonials" className="py-16 md:py-20 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(43_76%_52%/0.03)_0%,transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(329_92%_54%/0.03)_0%,transparent_60%)]" />
       <div className="container mx-auto max-w-6xl px-6" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -29,7 +30,10 @@ const TestimonialsSection = () => {
           transition={{ duration: 0.6 }}
           className="mb-10 text-center"
         >
-          <span className="font-sans-serif text-xs tracking-[0.3em] uppercase text-primary mb-3 block">Testimonials</span>
+          <span className="mb-3 inline-flex items-center gap-2 font-sans-serif text-xs tracking-[0.3em] uppercase text-primary">
+            <MessageCircleHeart className="h-3.5 w-3.5" aria-hidden />
+            Testimonials
+          </span>
           <h2 className="text-4xl md:text-5xl font-display text-gradient-gold text-balance">Words of Love</h2>
         </motion.div>
 
@@ -41,7 +45,7 @@ const TestimonialsSection = () => {
             className="mx-auto w-full max-w-[220px] overflow-hidden rounded-2xl border border-border/30 luxury-shadow sm:max-w-xs"
           >
             <video
-              className="block h-auto w-full bg-black"
+              className="block h-auto w-full bg-background"
               controls
               playsInline
               preload="metadata"
@@ -71,7 +75,10 @@ const TestimonialsSection = () => {
                   {t.text}
                 </p>
                 <div className="font-display text-lg text-gradient-gold">{t.name}</div>
-                <div className="mt-1 font-sans-serif text-xs uppercase tracking-[0.2em] text-muted-foreground">{t.role}</div>
+                <div className="mt-1 inline-flex items-center gap-1.5 font-sans-serif text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                  <Star className="h-3.5 w-3.5 text-primary/80" aria-hidden />
+                  {t.role}
+                </div>
               </motion.div>
             ))}
           </div>

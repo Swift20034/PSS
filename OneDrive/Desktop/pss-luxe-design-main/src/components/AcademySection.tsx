@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
+import { BadgeIndianRupee, BookOpenCheck, CalendarClock, GraduationCap, Mail, PhoneCall } from "lucide-react";
 import academyImg from "@/assets/about-studio.jpeg";
 import { professionalMakeupHairArtistCourse } from "@/data/academyCourse";
 import { summerOffersVenue } from "@/data/summerOffersData";
@@ -18,7 +19,7 @@ const AcademySection = () => {
 
   return (
     <section id="academy" className="relative overflow-hidden py-16 md:py-20">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_right,hsl(43_76%_52%/_0.05),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_right,hsl(329_92%_54%/_0.05),transparent_60%)]" />
       <div className="container relative mx-auto px-6" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -43,17 +44,26 @@ const AcademySection = () => {
           >
             <div className="flex flex-wrap gap-4">
               <div className="rounded-xl border border-primary/35 bg-primary/10 px-5 py-4">
-                <p className="font-sans-serif text-[10px] uppercase tracking-widest text-primary/90">Course fee</p>
+                <p className="inline-flex items-center gap-1.5 font-sans-serif text-[10px] uppercase tracking-widest text-primary/90">
+                  <BadgeIndianRupee className="h-3.5 w-3.5" aria-hidden />
+                  Course fee
+                </p>
                 <p className="font-display text-2xl text-foreground md:text-3xl">{formatRupee(course.fee)}</p>
               </div>
               <div className="rounded-xl border border-border/50 bg-background/60 px-5 py-4">
-                <p className="font-sans-serif text-[10px] uppercase tracking-widest text-muted-foreground">Duration</p>
+                <p className="inline-flex items-center gap-1.5 font-sans-serif text-[10px] uppercase tracking-widest text-muted-foreground">
+                  <CalendarClock className="h-3.5 w-3.5" aria-hidden />
+                  Duration
+                </p>
                 <p className="font-display text-2xl text-foreground md:text-3xl">{course.durationLabel}</p>
               </div>
             </div>
 
             <div className="rounded-xl border border-border/40 bg-muted/20 p-5 md:p-6">
-              <p className="font-sans-serif text-[10px] uppercase tracking-widest text-primary">Class schedule</p>
+              <p className="inline-flex items-center gap-1.5 font-sans-serif text-[10px] uppercase tracking-widest text-primary">
+                <BookOpenCheck className="h-3.5 w-3.5" aria-hidden />
+                Class schedule
+              </p>
               <p className="mt-2 font-body text-sm text-foreground/90 md:text-base">{course.schedule.regular}</p>
               <p className="mt-1 font-body text-sm text-muted-foreground">{course.schedule.flexible}</p>
             </div>
@@ -65,20 +75,23 @@ const AcademySection = () => {
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 to={{ pathname: "/", hash: "#book-now" }}
-                className="academy-cta academy-cta-primary inline-flex justify-center rounded-sm bg-gradient-gold px-8 py-3.5 text-center font-sans-serif text-xs uppercase tracking-[0.2em] text-primary-foreground"
+                className="academy-cta academy-cta-primary inline-flex items-center justify-center gap-2 rounded-sm bg-gradient-gold px-8 py-3.5 text-center font-sans-serif text-xs uppercase tracking-[0.2em] text-primary-foreground"
               >
+                <GraduationCap className="h-3.5 w-3.5" aria-hidden />
                 Enquire &amp; enrol
               </Link>
               <a
                 href={telHref}
-                className="academy-cta academy-cta-outline inline-flex justify-center rounded-sm border border-primary/40 px-8 py-3.5 text-center font-sans-serif text-xs uppercase tracking-[0.2em] text-primary"
+                className="academy-cta academy-cta-outline inline-flex items-center justify-center gap-2 rounded-sm border border-primary/40 px-8 py-3.5 text-center font-sans-serif text-xs uppercase tracking-[0.2em] text-primary"
               >
+                <PhoneCall className="h-3.5 w-3.5" aria-hidden />
                 Call {summerOffersVenue.phone}
               </a>
               <a
                 href={mailHref}
-                className="academy-cta academy-cta-outline academy-cta-email inline-flex justify-center rounded-sm border border-border/50 px-8 py-3.5 text-center font-body text-xs text-muted-foreground"
+                className="academy-cta academy-cta-outline academy-cta-email inline-flex items-center justify-center gap-2 rounded-sm border border-border/50 px-8 py-3.5 text-center font-body text-xs text-muted-foreground"
               >
+                <Mail className="h-3.5 w-3.5" aria-hidden />
                 Email
               </a>
             </div>

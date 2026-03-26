@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { CalendarPlus2, GraduationCap, SendHorizontal } from "lucide-react";
 import { bookingServiceGroups } from "@/data/servicesCatalog";
 
 const WHATSAPP_NUMBER = "919686373707";
@@ -49,7 +50,7 @@ const BookingSection = () => {
 
   return (
     <section id="book-now" className="py-16 md:py-20 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,hsl(43_76%_52%/0.04)_0%,transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,hsl(329_92%_54%/0.04)_0%,transparent_60%)]" />
       <div className="container mx-auto px-6 max-w-2xl" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -59,8 +60,9 @@ const BookingSection = () => {
         >
           <Link
             to="/academy"
-            className="rounded-full border border-primary/45 bg-primary/10 px-6 py-2.5 font-sans-serif text-[11px] uppercase tracking-[0.18em] text-primary transition-all duration-300 hover:border-primary/60 hover:bg-primary/15 hover:gold-glow"
+            className="inline-flex items-center gap-2 rounded-full border border-primary/45 bg-primary/10 px-6 py-2.5 font-sans-serif text-[11px] uppercase tracking-[0.18em] text-primary transition-all duration-300 hover:border-primary/60 hover:bg-primary/15 hover:gold-glow"
           >
+            <GraduationCap className="h-3.5 w-3.5" aria-hidden />
             Explore academy programs
           </Link>
         </motion.div>
@@ -70,7 +72,10 @@ const BookingSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-10"
         >
-          <span className="font-sans-serif text-xs tracking-[0.3em] uppercase text-primary mb-3 block">Get In Touch</span>
+          <span className="mb-3 inline-flex items-center gap-2 font-sans-serif text-xs tracking-[0.3em] uppercase text-primary">
+            <CalendarPlus2 className="h-3.5 w-3.5" aria-hidden />
+            Get In Touch
+          </span>
           <h2 className="text-4xl md:text-5xl font-display text-gradient-gold text-balance">Book Your Session</h2>
         </motion.div>
 
@@ -157,8 +162,9 @@ const BookingSection = () => {
 
           <button
             type="submit"
-            className="w-full py-4 bg-gradient-gold text-primary-foreground font-sans-serif text-xs tracking-[0.2em] uppercase rounded-lg hover:scale-[1.02] transition-transform duration-300 gold-glow"
+            className="inline-flex w-full items-center justify-center gap-2 py-4 bg-gradient-gold text-primary-foreground font-sans-serif text-xs tracking-[0.2em] uppercase rounded-lg hover:scale-[1.02] transition-transform duration-300 gold-glow"
           >
+            <SendHorizontal className="h-3.5 w-3.5" aria-hidden />
             Send Booking Request
           </button>
         </motion.form>

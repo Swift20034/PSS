@@ -34,14 +34,22 @@ const Navbar = () => {
         transition={{ duration: 0.8, ease: "easeOut" }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-black py-3 border-b border-white/10 shadow-md shadow-black/40"
+            ? "bg-background/95 py-3 border-b border-primary/15 shadow-md shadow-primary/15 backdrop-blur-md"
             : "bg-transparent py-5 md:py-6"
         }`}
       >
         <div className="container mx-auto px-6 flex items-center justify-between">
           <Link to="/" className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50" aria-label="PSS Makeup Studio home">
-            <img src={pssLogo} alt="" className="h-12 w-12 rounded-full" />
+            <img src={pssLogo} alt="" className="h-16 w-16 rounded-full md:h-[74px] md:w-[74px]" />
           </Link>
+
+          <button
+            type="button"
+            onClick={() => onNavItem("Academy")}
+            className="absolute left-1/2 -translate-x-1/2 lg:hidden rounded-full border border-primary/45 bg-primary/12 px-4 py-2 font-sans-serif text-[10px] tracking-[0.14em] uppercase text-primary gold-glow"
+          >
+            Academy
+          </button>
           
           <div className="hidden lg:flex items-center gap-8">
             {navItems.map((item) => (
@@ -50,7 +58,11 @@ const Navbar = () => {
                 type="button"
                 onClick={() => onNavItem(item)}
                 className={`font-sans-serif text-xs tracking-[0.2em] uppercase transition-colors duration-300 ${
-                  scrolled ? "text-white/75 hover:text-primary" : "text-foreground/70 hover:text-primary"
+                  item === "Academy"
+                    ? "rounded-full border border-primary/50 bg-primary/12 px-4 py-2 text-primary gold-glow"
+                    : scrolled
+                      ? "text-foreground/80 hover:text-primary"
+                      : "text-foreground/70 hover:text-primary"
                 }`}
               >
                 {item}
@@ -84,7 +96,11 @@ const Navbar = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
                 onClick={() => onNavItem(item)}
-                className="font-display text-2xl text-gradient-gold"
+                className={`font-display text-2xl ${
+                  item === "Academy"
+                    ? "rounded-full border border-primary/50 bg-primary/15 px-6 py-2 text-primary gold-glow"
+                    : "text-gradient-gold"
+                }`}
               >
                 {item}
               </motion.button>

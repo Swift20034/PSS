@@ -146,7 +146,7 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: "permanent-beauty",
     title: "Permanent Beauty Services",
-    items: ["Microblading Eyebrows", "Permanent Lipstick", "Permanent Kajal"],
+    items: ["Micro blading eyebrows", "Permanent lipstick", "Permanent Kajal"],
   },
   {
     id: "skin-clinical",
@@ -299,7 +299,7 @@ export const bookingServiceGroups: { label: string; options: string[] }[] = [
   },
   {
     label: "Permanent Beauty Services",
-    options: ["Microblading Eyebrows", "Permanent Lipstick", "Permanent Kajal"],
+    options: ["Micro blading eyebrows", "Permanent lipstick", "Permanent Kajal"],
   },
   {
     label: "Skin Treatments (Clinical)",

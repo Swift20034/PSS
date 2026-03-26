@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { BookOpenCheck, CalendarCheck2, Sparkles } from "lucide-react";
 import pssLogo from "@/assets/pss-logo.png";
 import studioFallback from "@/assets/about-studio.jpeg";
 import heroEyesImage from "@/assets/eyes/WhatsApp Image 2026-03-26 at 12.08.24 PM (3).jpeg";
@@ -101,12 +102,12 @@ const HeroSection = () => {
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out"
-            style={{ opacity: activeBackground === index ? 0.35 : 0 }}
+            style={{ opacity: activeBackground === index ? 0.45 : 0 }}
           />
         ))}
       </div>
       <div className="absolute inset-0 bg-background/55" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(43_76%_52%/0.05)_0%,transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(329_92%_54%/0.05)_0%,transparent_70%)]" />
       <GoldParticles />
 
       {/* Content */}
@@ -118,15 +119,11 @@ const HeroSection = () => {
           transition={{ duration: 1.2, ease: "easeOut" }}
           className="mb-5 md:mb-6"
         >
-          <div className="relative mx-auto h-28 w-28 sm:h-32 sm:w-32 md:h-36 md:w-36">
-            <div
-              className="absolute inset-0 rounded-full animate-glow-pulse"
-              style={{ boxShadow: "0 0 48px 14px hsl(43 76% 52% / 0.12)" }}
-            />
+          <div className="relative mx-auto w-[210px] sm:w-[240px] md:w-[280px]">
             <img
               src={pssLogo}
               alt="PSS Makeup Studio"
-              className="w-full h-full rounded-full relative z-10 object-cover"
+              className="relative z-10 h-auto w-full object-contain"
             />
           </div>
         </motion.div>
@@ -205,28 +202,31 @@ const HeroSection = () => {
         >
           <button
             onClick={() => scrollTo("book-now")}
-            className="hero-cta hero-cta-primary px-10 py-4 bg-gradient-gold text-primary-foreground font-sans-serif text-xs tracking-[0.2em] uppercase rounded-sm gold-glow"
+            className="hero-cta hero-cta-primary inline-flex items-center gap-2 px-10 py-4 bg-gradient-gold text-primary-foreground font-sans-serif text-xs tracking-[0.2em] uppercase rounded-sm gold-glow"
           >
+            <CalendarCheck2 className="h-3.5 w-3.5" aria-hidden />
             Book Appointment
           </button>
           <button
             type="button"
             onClick={() => scrollTo("summer-offers")}
-            className="hero-cta hero-cta-outline px-10 py-4 border border-primary/40 text-primary font-sans-serif text-xs tracking-[0.2em] uppercase rounded-sm"
+            className="hero-cta hero-cta-outline inline-flex items-center gap-2 px-10 py-4 border border-primary/40 text-primary font-sans-serif text-xs tracking-[0.2em] uppercase rounded-sm"
           >
+            <Sparkles className="h-3.5 w-3.5" aria-hidden />
             Summer offers
           </button>
           <div className="relative flex">
             <div className="pointer-events-none absolute -top-16 left-1/2 z-20 w-max -translate-x-1/2 sm:hidden">
-              <div className="rounded-md border border-primary/35 bg-background/95 px-3 py-1.5 font-sans-serif text-[10px] tracking-[0.08em] text-primary shadow-lg shadow-black/30">
+              <div className="rounded-md border border-primary/35 bg-background/95 px-3 py-1.5 font-sans-serif text-[10px] tracking-[0.08em] text-primary shadow-lg shadow-primary/20">
                 Tap here to explore our academy programs
               </div>
               <div className="mx-auto -mt-1 h-3 w-3 rotate-45 border-b border-r border-primary/35 bg-background/95" />
             </div>
             <Link
               to="/academy"
-              className="hero-cta hero-cta-outline inline-flex items-center justify-center px-10 py-4 border border-primary/50 bg-primary/10 text-primary font-sans-serif text-xs tracking-[0.2em] uppercase rounded-sm text-center"
+              className="hero-cta hero-cta-outline inline-flex items-center justify-center gap-2 px-10 py-4 border border-primary/50 bg-primary/10 text-primary font-sans-serif text-xs tracking-[0.2em] uppercase rounded-sm text-center gold-glow animate-pulse"
             >
+              <BookOpenCheck className="h-3.5 w-3.5" aria-hidden />
               Join academy
             </Link>
           </div>

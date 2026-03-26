@@ -28,11 +28,11 @@ const Index = () => {
       <Navbar />
       <main className="flex flex-col">
         <HeroSection />
-        <AboutSection />
-        <AwardsSection />
         <ServicesSection />
         <SummerOffersSection />
         <PortfolioSection />
+        <AboutSection />
+        <AwardsSection />
         <TestimonialsSection />
         <BookingSection />
       </main>
