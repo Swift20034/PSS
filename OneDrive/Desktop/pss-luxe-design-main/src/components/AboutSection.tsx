@@ -1,5 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import aboutImg from "@/assets/about-studio.jpeg";
 
 const AboutSection = () => {
@@ -16,18 +17,20 @@ const AboutSection = () => {
             initial={{ opacity: 0, x: -60 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8 }}
-            className="relative"
+            whileHover={{ y: -4 }}
+            className="about-image-card relative"
           >
-            <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-lg luxury-shadow lg:max-w-lg">
+            <div className="group relative mx-auto w-full max-w-md overflow-hidden rounded-lg luxury-shadow lg:max-w-lg">
               <img
                 src={aboutImg}
                 alt="PSS Makeup Studio — team and studio"
-                className="h-[380px] w-full object-cover object-[center_20%] sm:h-[420px] lg:h-[460px]"
+                className="h-[380px] w-full object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-[1.04] sm:h-[420px] lg:h-[460px]"
                 loading="lazy"
                 width={640}
                 height={800}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
+              <div className="hero-card-shine" />
             </div>
             {/* Floating decoration */}
             <div className="absolute -bottom-6 -right-6 w-32 h-32 border border-primary/20 rounded-lg animate-glow-pulse" />
@@ -69,6 +72,14 @@ const AboutSection = () => {
                   <div className="font-sans-serif text-xs tracking-[0.15em] uppercase text-muted-foreground mt-1">{stat.label}</div>
                 </div>
               ))}
+            </div>
+            <div className="mt-8">
+              <Link
+                to="/academy"
+                className="inline-flex rounded-sm border border-primary/50 bg-primary/12 px-6 py-3 font-sans-serif text-[11px] uppercase tracking-[0.2em] text-primary transition-all duration-300 hover:border-primary hover:bg-primary/18 hover:gold-glow"
+              >
+                Explore academy
+              </Link>
             </div>
           </motion.div>
         </div>

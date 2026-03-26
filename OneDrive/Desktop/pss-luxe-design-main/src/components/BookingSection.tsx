@@ -1,5 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { bookingServiceGroups } from "@/data/servicesCatalog";
 
 const WHATSAPP_NUMBER = "919686373707";
@@ -56,12 +57,12 @@ const BookingSection = () => {
           transition={{ duration: 0.5 }}
           className="mb-6 flex justify-center"
         >
-          <a
-            href="/academy"
+          <Link
+            to="/academy"
             className="rounded-full border border-primary/45 bg-primary/10 px-6 py-2.5 font-sans-serif text-[11px] uppercase tracking-[0.18em] text-primary transition-all duration-300 hover:border-primary/60 hover:bg-primary/15 hover:gold-glow"
           >
             Explore academy programs
-          </a>
+          </Link>
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 30 }}

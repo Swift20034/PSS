@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import pssLogo from "@/assets/pss-logo.png";
 import studioFallback from "@/assets/about-studio.jpeg";
 import heroEyesImage from "@/assets/eyes/WhatsApp Image 2026-03-26 at 12.08.24 PM (3).jpeg";
@@ -135,7 +136,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.8 }}
-          className="text-4xl md:text-6xl lg:text-7xl font-display font-light tracking-wider mb-4"
+          className="hero-title text-4xl md:text-6xl lg:text-7xl font-display font-light tracking-wider mb-4"
         >
           <span className="text-gradient-gold">Where Beauty</span>
           <br />
@@ -164,9 +165,10 @@ const HeroSection = () => {
               initial={{ rotateY: 90, opacity: 0 }}
               animate={{ rotateY: cardsRevealed ? 0 : 90, opacity: cardsRevealed ? 1 : 0 }}
               transition={{ delay: i * 0.2, duration: 0.8, ease: "easeOut" }}
+              whileHover={{ y: -5 }}
               onMouseEnter={() => setActiveCard(i)}
-              className={`group cursor-pointer perspective-1000 ${
-                activeCard === i ? "scale-[1.03] sm:scale-105" : "scale-100"
+              className={`hero-card group cursor-pointer perspective-1000 ${
+                activeCard === i ? "scale-[1.015] sm:scale-[1.025]" : "scale-100"
               } transition-transform duration-500`}
             >
               <div className={`relative overflow-hidden rounded-lg luxury-shadow ${
@@ -176,12 +178,13 @@ const HeroSection = () => {
                   <img
                     src={card.image}
                     alt={card.title}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.08]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/45 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
+                  <div className="hero-card-shine" />
                   <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <h3 className="font-display text-xl text-gradient-gold mb-1">{card.title}</h3>
-                    <p className="font-body text-sm text-foreground/70">{card.subtitle}</p>
+                    <h3 className="font-display text-xl text-gradient-gold mb-1 transition-transform duration-500 group-hover:translate-y-[-1px]">{card.title}</h3>
+                    <p className="font-body text-sm text-foreground/70 transition-colors duration-500 group-hover:text-foreground/85">{card.subtitle}</p>
                   </div>
                 </div>
                 {/* Gold border on active */}
@@ -198,45 +201,38 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 2.2, duration: 0.6 }}
-          className="flex flex-col sm:flex-row gap-4"
+          className="flex flex-col sm:flex-row items-center gap-4"
         >
           <button
             onClick={() => scrollTo("book-now")}
-            className="px-10 py-4 bg-gradient-gold text-primary-foreground font-sans-serif text-xs tracking-[0.2em] uppercase rounded-sm hover:scale-105 transition-transform duration-300 gold-glow"
+            className="hero-cta hero-cta-primary px-10 py-4 bg-gradient-gold text-primary-foreground font-sans-serif text-xs tracking-[0.2em] uppercase rounded-sm gold-glow"
           >
             Book Appointment
           </button>
           <button
             type="button"
             onClick={() => scrollTo("summer-offers")}
-            className="px-10 py-4 border border-primary/40 text-primary font-sans-serif text-xs tracking-[0.2em] uppercase rounded-sm hover:border-primary hover:gold-glow transition-all duration-300"
+            className="hero-cta hero-cta-outline px-10 py-4 border border-primary/40 text-primary font-sans-serif text-xs tracking-[0.2em] uppercase rounded-sm"
           >
             Summer offers
           </button>
-          <a
-            href="/academy"
-            className="px-10 py-4 border border-primary/50 bg-primary/10 text-primary font-sans-serif text-xs tracking-[0.2em] uppercase rounded-sm hover:border-primary hover:bg-primary/15 hover:gold-glow transition-all duration-300 text-center"
-          >
-            Join academy
-          </a>
+          <div className="relative flex">
+            <div className="pointer-events-none absolute -top-16 left-1/2 z-20 w-max -translate-x-1/2 sm:hidden">
+              <div className="rounded-md border border-primary/35 bg-background/95 px-3 py-1.5 font-sans-serif text-[10px] tracking-[0.08em] text-primary shadow-lg shadow-black/30">
+                Tap here to explore our academy programs
+              </div>
+              <div className="mx-auto -mt-1 h-3 w-3 rotate-45 border-b border-r border-primary/35 bg-background/95" />
+            </div>
+            <Link
+              to="/academy"
+              className="hero-cta hero-cta-outline inline-flex items-center justify-center px-10 py-4 border border-primary/50 bg-primary/10 text-primary font-sans-serif text-xs tracking-[0.2em] uppercase rounded-sm text-center"
+            >
+              Join academy
+            </Link>
+          </div>
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 3 }}
-        className="absolute bottom-5 left-1/2 -translate-x-1/2 md:bottom-6"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="w-5 h-8 rounded-full border border-primary/30 flex items-start justify-center pt-1.5"
-        >
-          <div className="w-1 h-2 rounded-full bg-primary/50" />
-        </motion.div>
-      </motion.div>
     </section>
   );
 };

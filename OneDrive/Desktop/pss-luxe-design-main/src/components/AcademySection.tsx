@@ -65,19 +65,19 @@ const AcademySection = () => {
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 to={{ pathname: "/", hash: "#book-now" }}
-                className="inline-flex justify-center rounded-sm bg-gradient-gold px-8 py-3.5 text-center font-sans-serif text-xs uppercase tracking-[0.2em] text-primary-foreground transition-transform duration-300 gold-glow hover:scale-[1.02]"
+                className="academy-cta academy-cta-primary inline-flex justify-center rounded-sm bg-gradient-gold px-8 py-3.5 text-center font-sans-serif text-xs uppercase tracking-[0.2em] text-primary-foreground"
               >
                 Enquire &amp; enrol
               </Link>
               <a
                 href={telHref}
-                className="inline-flex justify-center rounded-sm border border-primary/40 px-8 py-3.5 text-center font-sans-serif text-xs uppercase tracking-[0.2em] text-primary transition-colors hover:border-primary hover:bg-primary/10"
+                className="academy-cta academy-cta-outline inline-flex justify-center rounded-sm border border-primary/40 px-8 py-3.5 text-center font-sans-serif text-xs uppercase tracking-[0.2em] text-primary"
               >
                 Call {summerOffersVenue.phone}
               </a>
               <a
                 href={mailHref}
-                className="inline-flex justify-center rounded-sm border border-border/50 px-8 py-3.5 text-center font-body text-xs text-muted-foreground transition-colors hover:border-primary/35 hover:text-foreground"
+                className="academy-cta academy-cta-outline academy-cta-email inline-flex justify-center rounded-sm border border-border/50 px-8 py-3.5 text-center font-body text-xs text-muted-foreground"
               >
                 Email
               </a>
