@@ -51,6 +51,19 @@ const BookingSection = () => {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,hsl(43_76%_52%/0.04)_0%,transparent_60%)]" />
       <div className="container mx-auto px-6 max-w-2xl" ref={ref}>
         <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+          className="mb-6 flex justify-center"
+        >
+          <a
+            href="/academy"
+            className="rounded-full border border-primary/45 bg-primary/10 px-6 py-2.5 font-sans-serif text-[11px] uppercase tracking-[0.18em] text-primary transition-all duration-300 hover:border-primary/60 hover:bg-primary/15 hover:gold-glow"
+          >
+            Explore academy programs
+          </a>
+        </motion.div>
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}

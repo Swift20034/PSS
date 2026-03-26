@@ -57,6 +57,12 @@ const SummerOffersSection = () => {
             >
               {summerOffersVenue.email}
             </a>
+            <a
+              href="/academy"
+              className="rounded-full border border-primary/45 bg-gradient-gold px-4 py-2 font-sans-serif text-xs uppercase tracking-wider text-primary-foreground transition-transform duration-300 hover:scale-[1.02]"
+            >
+              Join academy
+            </a>
           </div>
         </motion.div>
 

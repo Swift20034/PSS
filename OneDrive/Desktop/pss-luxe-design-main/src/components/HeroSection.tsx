@@ -213,6 +213,12 @@ const HeroSection = () => {
           >
             Summer offers
           </button>
+          <a
+            href="/academy"
+            className="px-10 py-4 border border-primary/50 bg-primary/10 text-primary font-sans-serif text-xs tracking-[0.2em] uppercase rounded-sm hover:border-primary hover:bg-primary/15 hover:gold-glow transition-all duration-300 text-center"
+          >
+            Join academy
+          </a>
         </motion.div>
       </div>
 

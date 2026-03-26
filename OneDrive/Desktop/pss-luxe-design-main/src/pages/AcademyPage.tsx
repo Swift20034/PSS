@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
@@ -71,6 +71,17 @@ const AcademyPage = () => {
     src: string;
     alt: string;
   } | null>(null);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const [showAllCertificationImages, setShowAllCertificationImages] = useState(false);
+  const [showAllCertificationVideos, setShowAllCertificationVideos] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobileViewport(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
   const academyFastFacts = useMemo(
     () => [
       { label: "Course fee", value: formatRupee(course.fee) },
@@ -80,6 +91,17 @@ const AcademyPage = () => {
     ],
     [course.fee, course.durationLabel, course.schedule.regular, course.schedule.flexible],
   );
+  const certificationCollapsedLimit = isMobileViewport ? 2 : 4;
+  const displayedCertificationImages = showAllCertificationImages
+    ? academyCertifiedStudentImages
+    : academyCertifiedStudentImages.slice(0, certificationCollapsedLimit);
+  const certificationHiddenCount = Math.max(0, academyCertifiedStudentImages.length - certificationCollapsedLimit);
+  const showCertificationToggle = academyCertifiedStudentImages.length > certificationCollapsedLimit;
+  const displayedCertificationVideos = showAllCertificationVideos
+    ? academyCertificationVideosFiltered
+    : academyCertificationVideosFiltered.slice(0, certificationCollapsedLimit);
+  const certificationVideoHiddenCount = Math.max(0, academyCertificationVideosFiltered.length - certificationCollapsedLimit);
+  const showCertificationVideoToggle = academyCertificationVideosFiltered.length > certificationCollapsedLimit;
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
@@ -354,11 +376,11 @@ const AcademyPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-70px" }}
                   transition={{ duration: 0.45, delay: Math.min(i * 0.06, 0.2) }}
-                  className="overflow-hidden rounded-xl border border-border/35 bg-muted/10 luxury-shadow"
+                  className="mx-auto w-full max-w-[280px] overflow-hidden rounded-xl border border-border/35 bg-muted/10 luxury-shadow"
                 >
                   <video
                     src={video.src}
-                    className="h-full w-full bg-black object-cover"
+                    className="aspect-[3/4] w-full bg-black object-cover"
                     controls
                     preload="metadata"
                     playsInline
@@ -392,7 +414,7 @@ const AcademyPage = () => {
               </motion.div>
 
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {academyCertifiedStudentImages.map((item, i) => (
+                {displayedCertificationImages.map((item, i) => (
                   <motion.button
                     key={item.path}
                     type="button"
@@ -418,13 +440,27 @@ const AcademyPage = () => {
                 ))}
               </div>
 
+              {showCertificationToggle && (
+                <div className="mt-8 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllCertificationImages((prev) => !prev)}
+                    className="rounded-full border border-primary/45 bg-primary/10 px-6 py-3 font-sans-serif text-[11px] uppercase tracking-[0.14em] text-primary transition-all duration-300 hover:border-primary/60 hover:bg-primary/15"
+                  >
+                    {showAllCertificationImages
+                      ? "Show less"
+                      : `View more${certificationHiddenCount > 0 ? ` (${certificationHiddenCount})` : ""}`}
+                  </button>
+                </div>
+              )}
+
               {academyCertificationVideosFiltered.length > 0 && (
                 <div className="mt-10 md:mt-12">
                   <p className="mb-4 text-center font-sans-serif text-[10px] uppercase tracking-[0.24em] text-primary">
                     Certification day highlights
                   </p>
                   <div className="grid gap-4 md:grid-cols-3">
-                    {academyCertificationVideosFiltered.map((video, i) => (
+                    {displayedCertificationVideos.map((video, i) => (
                       <motion.div
                         key={video.path}
                         initial={{ opacity: 0, y: 12 }}
@@ -443,6 +479,19 @@ const AcademyPage = () => {
                       </motion.div>
                     ))}
                   </div>
+                  {showCertificationVideoToggle && (
+                    <div className="mt-8 flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() => setShowAllCertificationVideos((prev) => !prev)}
+                        className="rounded-full border border-primary/45 bg-primary/10 px-6 py-3 font-sans-serif text-[11px] uppercase tracking-[0.14em] text-primary transition-all duration-300 hover:border-primary/60 hover:bg-primary/15"
+                      >
+                        {showAllCertificationVideos
+                          ? "Show less"
+                          : `View more${certificationVideoHiddenCount > 0 ? ` (${certificationVideoHiddenCount})` : ""}`}
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
